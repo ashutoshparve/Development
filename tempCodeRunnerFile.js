@@ -1,1 +1,1 @@
-'PUNE'
+let account2= new Bank("isha", 80000);
