@@ -12,6 +12,7 @@ class Dog extends Animal {
 
 class Cat extends Animal {
     sound() {
+        super.sound() // Calling parent method using super 
         console.log("Cat meows");
     }
 }
