@@ -1,6 +1,8 @@
 class Payment{
     #balance=5000;
+    
 
+    //user can inly call this function , uneccessary details are hidden
     withdraw(amount){
         if(amount<=0){
             console.log("Invalid amount")
@@ -16,16 +18,20 @@ class Payment{
         }
 
     }
-
+    // checking amount is smaller than current balnce if not return false else true.
     #checkbalance(amount){
         return amount<=this.#balance;
     }
+     
 
+    //processing payment (deducting amount from current balance)
     #processpayment(amount){
         this.#balance-amount;
         console.log("Transaction successful")
     };
+     
 
+    //despencing payment 
     #paymentDespense(){
         console.log("Pyament dispense successful");
     }
