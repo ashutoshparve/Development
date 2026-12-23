@@ -58,12 +58,9 @@
         let interval1=null;
         let interval2=null;
         
-
         function timer(){
             statusbar1.textContent="User active"
             interval1=setTimeout(function (){
-               
-
                 statusbar2.textContent="your session is about to end"
 
             },10000);
@@ -73,9 +70,6 @@
                 statusbar2.textContent="";
                 statusbar3.textContent="session expired"
             },15000);
-
-        
-
         }
         button.addEventListener("click", function(event){
                 clearTimeout(interval1);
@@ -83,12 +77,8 @@
                 statusbar2.textContent="";
                 statusbar3.textContent=""
                 timer();
-
             })
         timer();
-
-
-
     </script>
 </body>
 </html>
