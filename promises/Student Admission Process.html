@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Admission</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0fdf4;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .step {
+            padding: 12px;
+            margin: 10px 0;
+            background: #dcfce7;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>College Admission Portal</h2>
+
+        <button id="admissionBtn">Start Admission Process</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function verifyDocuments(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                     resolve("Documents Verified");
+                     console.log("Documents Verified")
+                },2000);
+            })
+        }
+        
+
+        function verifyFees(previous){
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                     resolve("Fees Verified");
+                      console.log("Fees Verified")
+                },2000);
+            })
+        }
+
+         function generateAdmissionId(previous){
+            return new Promise((resolve,reject)=>{
+                setTimeout(function(){
+                     resolve(1234);
+                },2000);
+            })
+        }
+
+
+        let result=document.getElementById("result")
+        let button= document.getElementById("admissionBtn");
+        button.addEventListener("click",function(event){
+            verifyDocuments()
+            .then(verifyFees)
+            .then(generateAdmissionId)
+            .then((id)=>{
+                result.textContent=id;
+            })
+
+        })
+        
+
+    </script>
+</body>
+</html>
