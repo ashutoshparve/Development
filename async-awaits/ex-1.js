@@ -16,6 +16,7 @@ try {
 
 catch(error){
     console.log("error found ",error.message);
+    return null;
 }
 }
 
