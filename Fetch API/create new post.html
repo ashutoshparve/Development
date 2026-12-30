@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Blog Post</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            background: #dbeafe;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Create Blog Post</h2>
+
+        <input
+            type="text"
+            id="title"
+            placeholder="Post Title"
+        >
+
+        <textarea
+            id="body"
+            placeholder="Write your post..."
+        ></textarea>
+
+        <button id="submitBtn">Publish Post</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let input=document.getElementById("title");
+        let textarea=document.getElementById("body");
+        let button=document.getElementById("submitBtn");
+        let result=document.getElementById("result");
+        
+        let body={
+            id: 1
+        };
+        button.addEventListener("click", function(event){
+
+            if(input.value===""){
+                alert("please enter title ")
+                return;
+            }
+            if(textarea.value===""){
+                alert("please enter some content")
+                return;
+            }
+
+            body.title=input.value;
+            body.content=textarea.value;
+
+
+            function createPost(){
+                let url="https://jsonplaceholder.typicode.com/posts";
+                fetch(url,{
+                    method: "POST",
+                    headers: {
+                         "Content-Type": "application/json"
+                    },
+                    body:JSON.stringify(body)
+                })
+
+            }
+
+            createPost()
+            console.log(body)
+        })
+
+
+
+
+
+
+
+        
+
+    </script>
+</body>
+</html>
